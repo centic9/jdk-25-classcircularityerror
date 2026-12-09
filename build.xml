@@ -6,7 +6,7 @@
     <property name="testapp.output.dir" location="testapp/build/classes/ant/jpms"/>
     <property name="testapp.jar" location="build/dist/maven/testapp-tests/testapp-tests.jar"/>
 
-    <target name="test-ooxml">
+    <target name="test">
         <mkdir dir="build"/>
         <mkdir dir="${testagent.output.dir}"/>
         <javac release="17"
