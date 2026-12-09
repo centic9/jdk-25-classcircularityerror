@@ -1,0 +1,37 @@
+#
+# Reproduces the java.lang.ClassCircularityError: java/lang/WeakPairMap$Pair$Weak
+# which happens with JDK 25, but was not happening with JDK 21
+
+name: Reproduce
+
+on:
+  # Allows to run from the Actions tab
+  workflow_dispatch:
+  repository_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    strategy:
+      # For documentation of matrix-builds see
+      # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
+      fail-fast: false
+      matrix:
+        # JDK 25 requires an upgrade to Gradle 9 first
+        jdk: [21, 25]
+    steps:
+      - name: Checkout
+        if: ${{ !inputs.fullCheckout }}
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '${{ matrix.jdk }}'
+
+      - name: Clean fully
+        run: rm -rf build */build
+
+      - name: Run the Ant jar target
+        run: ant -noinput test
