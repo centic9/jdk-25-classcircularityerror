@@ -33,5 +33,9 @@ jobs:
       - name: Clean fully
         run: rm -rf build */build
 
-      - name: Run the Ant jar target
-        run: ant -noinput test
+      - name: Run the Ant jar target and check output
+        uses: GuillaumeFalourd/assert-command-line-output@v2.4
+        with:
+          command_line: ant -noinput test
+          contains: ClassCircularityError
+          expected_result: FAILED
