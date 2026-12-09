@@ -1,5 +1,7 @@
 This project contains a reproducer of a JDK bug which was introduced in JDK 25.
 
+Reported via https://bugs.openjdk.org/browse/JDK-8399570
+
 When a Java Agent performs certain actions, it fails with the following error: 
 
 ```
