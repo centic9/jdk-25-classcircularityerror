@@ -17,8 +17,8 @@ jobs:
       # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
       fail-fast: false
       matrix:
-        # JDK 25 requires an upgrade to Gradle 9 first
-        jdk: [21, 22, 23, 24, 25]
+        # starting with JDK 25 the agent fails to start with a ClassCircularityError
+        jdk: [17, 21, 22, 23, 24, 25, 26, 27, 28]
     steps:
       - name: Checkout
         if: ${{ !inputs.fullCheckout }}
