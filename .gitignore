@@ -1,0 +1,14 @@
+# IntelliJ
+/out/
+/*/out/
+.idea
+*.iml
+*.iws
+*.ipr
+
+# Ant
+.ant-targets-build.xml
+/build/
+/*/build/
+/ant21.sh
+/ant25.sh

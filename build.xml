@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<project basedir=".">
+    <property name="testagent" location="build/dist/maven/testagent/testagent.jar"/>
+    <property name="testagent.output.dir" location="testagent/build/classes/ant/java"/>
+    <property name="testagent.output.jpms.dir" location="testagent/build/classes/ant/jpms"/>
+    <property name="testapp.output.dir" location="testapp/build/classes/ant/jpms"/>
+    <property name="testapp.jar" location="build/dist/maven/testapp-tests/testapp-tests.jar"/>
+
+    <target name="test-ooxml">
+        <mkdir dir="build"/>
+        <mkdir dir="${testagent.output.dir}"/>
+        <javac release="17"
+               srcdir="${basedir}/testagent/src/main/java"
+               destdir="${testagent.output.dir}"
+               includeantruntime="false">
+            <compilerarg value="-implicit:none"/>
+        </javac>
+
+        <mkdir dir="${testagent.output.jpms.dir}"/>
+        <javac release="17"
+               srcdir="${basedir}/testagent/src/main/jpms"
+               destdir="${testagent.output.jpms.dir}"
+               includeantruntime="false">
+            <compilerarg line="--patch-module net.bytebuddy=${testagent.output.dir}"/>
+        </javac>
+
+        <jar destfile="${testagent}">
+            <fileset dir="${testagent.output.dir}"/>
+            <fileset dir="${testagent.output.jpms.dir}"/>
+            <manifest>
+                <attribute name="Premain-Class" value="testagent.TestAgent"/>
+            </manifest>
+        </jar>
+
+        <mkdir dir="${testapp.output.dir}"/>
+        <javac release="17"
+               srcdir="testapp/src/test/jpms"
+               destdir="${testapp.output.dir}"
+               includeantruntime="false">
+        </javac>
+        <jar destfile="${testapp.jar}">
+            <fileset dir="${testapp.output.dir}"/>
+        </jar>
+
+        <echo message="-javaagent:${testagent}"/>
+        <exec executable="${java.home}/bin/java" failonerror="false">
+            <arg value="--module-path"/>
+            <arg value="${testapp.jar}${path.separator}${testagent}"/>
+            <arg value="--add-modules"/>
+            <arg value="net.bytebuddy"/>
+            <arg value="--add-opens"/>
+            <arg value="java.base/java.lang=net.bytebuddy"/>
+            <arg value="-javaagent:${testagent}"/>
+            <arg value="-m"/>
+            <arg value="testapp/testapp.Main"/>
+        </exec>
+    </target>
+</project>
