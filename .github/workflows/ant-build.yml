@@ -5,6 +5,10 @@
 name: Reproduce
 
 on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
   # Allows to run from the Actions tab
   workflow_dispatch:
   repository_dispatch:
