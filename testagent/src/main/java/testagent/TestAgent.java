@@ -17,8 +17,9 @@ public class TestAgent {
 
     public static class ClazzLogger implements ClassFileTransformer {
         public byte[] transform(ClassLoader loader, String className, Class redefiningClass, ProtectionDomain domain, byte[] bytes) {
-            // returning null here makes it work
-            return bytes;
+            // returning null here makes it work, returning bytes fails with JDK 25 or newer
+            //return bytes;
+            return null;
         }
     }
 

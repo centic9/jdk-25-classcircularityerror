@@ -1,6 +1,7 @@
-This project contains a reproducer of a JDK bug which was introduced in JDK 25.
+This project contains a reproducer of a change in behavior which was introduced in JDK 25.
 
-Reported via https://bugs.openjdk.org/browse/JDK-8399570
+Reported via https://bugs.openjdk.org/browse/JDK-8399570, but root cause was the fact that for 
+unmodified class-transformation should return null, not the received bytes. 
 
 When a Java Agent performs certain actions, it fails with the following error: 
 
